@@ -14,7 +14,7 @@ module.exports = function(options, callback) {
     spawnOptions.env = options.env
   }
 
-  var nircmd = childProcess.spawn(path.join(__dirname, 'bin', 'nircmd.exe'), args, spawnOptions)
+  var nircmd = childProcess.spawn(path.join(__dirname, 'bin', 'nircmd.exe').replace('app.asar', 'app.asar.unpacked'), args, spawnOptions)
 
   nircmd.on('close', function(code) {
     if (code !== 0) {

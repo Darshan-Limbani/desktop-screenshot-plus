@@ -16,6 +16,46 @@ jimp.loadFont(jimp.FONT_SANS_16_WHITE).then(function (_font) {
   fontwhite = _font
 })
 
+/**
+ * Takes a screenshot of the desktop using platform-specific tools (nircmd on Windows, scrot on Linux, etc.).
+ *
+ * @param {string} [outputPath] - File path to save the screenshot (e.g. `"screenshot.png"`). Required unless `options.output` is set.
+ * @param {ScreenshotOptions} [options] - Options for the screenshot (format, size, quality, etc.).
+ * @param {ScreenshotCallback} [callback] - Optional callback `(error, result)`. If omitted, use the returned Promise.
+ * @returns {Promise<Buffer|string>} Resolves with the output file path (string) when saving to file, or with image data (Buffer) when `options.buffered === true`. Rejects on error.
+ *
+ * @example
+ * // Save to file (Promise)
+ * const screenshot = require('desktop-screenshot-plus');
+ * screenshot('screenshot.png').then(path => console.log('Saved:', path)).catch(console.error);
+ *
+ * @example
+ * // Save to file (callback)
+ * screenshot('screenshot.png', (err, path) => { if (err) console.error(err); else console.log('Saved:', path); });
+ *
+ * @example
+ * // Get image as Buffer
+ * screenshot('out.png', { buffered: true }).then(buffer => { });
+ *
+ * @example
+ * // Resize and set quality
+ * screenshot('out.jpg', { width: 400, height: 300, quality: 80 });
+ *
+ * @typedef {Object} ScreenshotOptions
+ * @property {boolean} [buffered=false] - If true, return image data as a Buffer instead of writing to a file.
+ * @property {string} [caption=''] - Text to print on the screenshot before the timestamp.
+ * @property {string} [output] - Output file path (alternative to passing path as first argument).
+ * @property {boolean} [multi=false] - Capture all displays (multi-monitor).
+ * @property {boolean} [timestamp=true] - Print date/time on the screenshot.
+ * @property {number} [width] - Resize to this width (optional). Use with height or alone to keep aspect ratio.
+ * @property {number} [height] - Resize to this height (optional). Use with width or alone to keep aspect ratio.
+ * @property {number} [quality] - JPEG quality 0–100 (only applies when saving as .jpg/.jpeg).
+ * @property {Object} [env] - Environment key/value pairs for the screenshot process.
+ *
+ * @typedef {function(Error|null, Buffer|string)} ScreenshotCallback
+ * @param {Error|null} error - Error if the screenshot failed.
+ * @param {Buffer|string} result - Output path (string) or image Buffer when buffered.
+ */
 function Screenshot() {
 
   var config = parseArgs(Array.prototype.slice.call(arguments))
