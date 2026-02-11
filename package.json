@@ -1,24 +1,20 @@
 {
-  "name": "@senzil/desktop-screenshot",
-  "version": "1.0.10-0",
+  "name": "desktop-screenshot-plus",
+  "version": "1.0.0",
   "description": "Cross-platform screenshot module, using external tools",
   "license": "MIT",
   "author": {
-    "name": "SENZIL SRL",
-    "email": "contact@senzil.com",
-    "web": "https://www.senzil.com"
+    "name": "Darshan Limbani",
+    "url": "https://github.com/Darshan-Limbani"
   },
-  "collaborators": [
-    {
-      "name": "Pablo González",
-      "email": "pablodgonzalez@gmail.com",
-      "web": "https://github.com/pablodgonzalez"
-    }
-  ],
   "repository": {
     "type": "git",
-    "url": "git@github.com:senzil/node-desktop-screenshot"
+    "url": "git@github.com:Darshan-Limbani/desktop-screenshot-plus.git"
   },
+  "bugs": {
+    "url": "https://github.com/Darshan-Limbani/desktop-screenshot-plus/issues"
+  },
+  "homepage": "https://github.com/Darshan-Limbani/desktop-screenshot-plus#readme",
   "dependencies": {
     "jimp": "0.2.x",
     "tmp": "0.0.33"
@@ -27,37 +23,28 @@
   "scripts": {
     "test": "mocha --full-trace",
     "lint": "eslint .",
-    "prepublishOnly": "npm run lint && npm run test",
-    "release": "npm version --no-git-tag-version --preid=release prerelease && git add ."
+    "prepublishOnly": "npm run lint && npm run test"
   },
-  "pre-commit": [
-    "release"
-  ],
   "devDependencies": {
     "chai": "^4.1.2",
     "chai-as-promised": "^7.1.1",
     "del": "^3.0.0",
     "eslint": "^4.9.0",
-    "mocha": "^4.0.1",
-    "pre-commit": "^1.2.2"
+    "mocha": "^4.0.1"
   },
   "keywords": [
     "screenshot",
-    "snatshot",
+    "snapshot",
     "desktop",
     "scrot",
     "nircmd",
     "crop",
-    "rezise"
-  ],
-  "os": [
-    "darwin",
+    "resize",
+    "cross-platform",
+    "windows",
     "linux",
-    "win32"
+    "darwin"
   ],
-  "cpu": [
-    "x64",
-    "x86",
-    "arm"
-  ]
+  "os": ["darwin", "linux", "win32"],
+  "cpu": ["x64", "x86", "arm"]
 }
