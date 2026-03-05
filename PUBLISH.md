@@ -7,7 +7,7 @@ git push --tags
 
 git checkout v{version} 
 
-npm login --scope=@senzil
+npm login
 
 npm publish --access public
 

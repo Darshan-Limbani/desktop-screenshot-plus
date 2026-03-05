@@ -1,6 +1,6 @@
 {
   "name": "desktop-screenshot-plus",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Cross-platform screenshot module, using external tools",
   "license": "MIT",
   "author": {
@@ -37,7 +37,7 @@
     "screenshot",
     "snapshot",
     "desktop",
-    "scrot",
+    "desktop-screenshot",
     "nircmd",
     "crop",
     "resize",
